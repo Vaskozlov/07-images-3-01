@@ -1,0 +1,7 @@
+torch==2.15.0
+torchvision==0.29.2
+numpy==2.5.5
+pillow==13.0.0
+scikit-learn==1.10.0
+matplotlib==3.11.2
+pyarrow==26.0.1

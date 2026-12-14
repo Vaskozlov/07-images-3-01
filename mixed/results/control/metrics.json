@@ -1,0 +1,1074 @@
+{
+  "arm": "control",
+  "model": "resnet18",
+  "classes": [
+    "AnnualCrop",
+    "Forest",
+    "HerbaceousVegetation",
+    "Highway",
+    "Industrial",
+    "Pasture",
+    "PermanentCrop",
+    "Residential",
+    "River",
+    "SeaLake"
+  ],
+  "device": "mps",
+  "best_epoch": 17,
+  "checkpoint_sha256": "d5f161ac01e507949a999ad4bc74aa19826b64bf31a0712baead47bf15cbd7f3",
+  "split_sha256": {
+    "train": "e840c49961f1bfe4810182f0ce697d91ad22801d1f5039d62b29d55729186d93",
+    "val": "120a4addab2acc99217214071c27097f27681ad1ae12786bf7699c5ccdbf80da",
+    "test": "cafda259ba225f334fb31be98fcc04798a970158b134fefdafc3ea392df7f279"
+  },
+  "val": {
+    "count": 3919,
+    "loss": 0.6225789024623628,
+    "accuracy": 0.8632304159224292,
+    "macro_precision": 0.8714736053592885,
+    "macro_recall": 0.8819386227038715,
+    "macro_f1": 0.8729721457708151,
+    "per_class": {
+      "AnnualCrop": {
+        "precision": 0.8313492063492064,
+        "recall": 0.838,
+        "f1-score": 0.8346613545816733,
+        "support": 500.0
+      },
+      "Forest": {
+        "precision": 0.8225469728601252,
+        "recall": 0.788,
+        "f1-score": 0.804902962206333,
+        "support": 500.0
+      },
+      "HerbaceousVegetation": {
+        "precision": 0.7,
+        "recall": 0.9702970297029703,
+        "f1-score": 0.8132780082987552,
+        "support": 303.0
+      },
+      "Highway": {
+        "precision": 0.9310344827586207,
+        "recall": 0.972,
+        "f1-score": 0.9510763209393346,
+        "support": 250.0
+      },
+      "Industrial": {
+        "precision": 0.8947368421052632,
+        "recall": 0.9732824427480916,
+        "f1-score": 0.9323583180987203,
+        "support": 262.0
+      },
+      "Pasture": {
+        "precision": 0.8076923076923077,
+        "recall": 0.8925,
+        "f1-score": 0.8479809976247031,
+        "support": 400.0
+      },
+      "PermanentCrop": {
+        "precision": 0.912621359223301,
+        "recall": 0.8449438202247191,
+        "f1-score": 0.8774795799299884,
+        "support": 445.0
+      },
+      "Residential": {
+        "precision": 0.9908045977011494,
+        "recall": 0.862,
+        "f1-score": 0.9219251336898395,
+        "support": 500.0
+      },
+      "River": {
+        "precision": 0.952755905511811,
+        "recall": 0.9343629343629344,
+        "f1-score": 0.9434697855750487,
+        "support": 259.0
+      },
+      "SeaLake": {
+        "precision": 0.8711943793911007,
+        "recall": 0.744,
+        "f1-score": 0.8025889967637541,
+        "support": 500.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        419,
+        0,
+        12,
+        0,
+        0,
+        26,
+        17,
+        0,
+        4,
+        22
+      ],
+      [
+        2,
+        394,
+        55,
+        0,
+        0,
+        40,
+        5,
+        0,
+        0,
+        4
+      ],
+      [
+        0,
+        0,
+        294,
+        1,
+        0,
+        4,
+        2,
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        0,
+        0,
+        243,
+        3,
+        0,
+        0,
+        1,
+        3,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2,
+        255,
+        1,
+        3,
+        1,
+        0,
+        0
+      ],
+      [
+        18,
+        0,
+        8,
+        3,
+        0,
+        357,
+        4,
+        0,
+        2,
+        8
+      ],
+      [
+        25,
+        0,
+        21,
+        7,
+        1,
+        7,
+        376,
+        2,
+        1,
+        5
+      ],
+      [
+        2,
+        0,
+        28,
+        0,
+        25,
+        3,
+        5,
+        431,
+        2,
+        4
+      ],
+      [
+        0,
+        0,
+        0,
+        5,
+        0,
+        2,
+        0,
+        0,
+        242,
+        10
+      ],
+      [
+        38,
+        85,
+        2,
+        0,
+        1,
+        2,
+        0,
+        0,
+        0,
+        372
+      ]
+    ],
+    "by_source": {
+      "EuroSAT": {
+        "count": 2700,
+        "accuracy": 0.9774074074074074,
+        "macro_precision": 0.9757817831390481,
+        "macro_recall": 0.9762666666666666,
+        "macro_f1": 0.9759719107806573,
+        "per_class": {
+          "AnnualCrop": {
+            "precision": 0.9765100671140939,
+            "recall": 0.97,
+            "f1-score": 0.9732441471571907,
+            "support": 300.0
+          },
+          "Forest": {
+            "precision": 1.0,
+            "recall": 0.9933333333333333,
+            "f1-score": 0.9966555183946488,
+            "support": 300.0
+          },
+          "HerbaceousVegetation": {
+            "precision": 0.98,
+            "recall": 0.98,
+            "f1-score": 0.98,
+            "support": 300.0
+          },
+          "Highway": {
+            "precision": 0.9604743083003953,
+            "recall": 0.972,
+            "f1-score": 0.9662027833001988,
+            "support": 250.0
+          },
+          "Industrial": {
+            "precision": 0.9725490196078431,
+            "recall": 0.992,
+            "f1-score": 0.9821782178217822,
+            "support": 250.0
+          },
+          "Pasture": {
+            "precision": 0.9411764705882353,
+            "recall": 0.96,
+            "f1-score": 0.9504950495049505,
+            "support": 200.0
+          },
+          "PermanentCrop": {
+            "precision": 0.9711934156378601,
+            "recall": 0.944,
+            "f1-score": 0.9574036511156186,
+            "support": 250.0
+          },
+          "Residential": {
+            "precision": 0.9932659932659933,
+            "recall": 0.9833333333333333,
+            "f1-score": 0.9882747068676717,
+            "support": 300.0
+          },
+          "River": {
+            "precision": 0.9758064516129032,
+            "recall": 0.968,
+            "f1-score": 0.9718875502008032,
+            "support": 250.0
+          },
+          "SeaLake": {
+            "precision": 0.9868421052631579,
+            "recall": 1.0,
+            "f1-score": 0.9933774834437086,
+            "support": 300.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            291,
+            0,
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            298,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            294,
+            1,
+            0,
+            2,
+            2,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            243,
+            3,
+            0,
+            0,
+            1,
+            3,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            248,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            1,
+            1,
+            0,
+            192,
+            0,
+            0,
+            1,
+            2
+          ],
+          [
+            4,
+            0,
+            4,
+            2,
+            0,
+            2,
+            236,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            4,
+            0,
+            0,
+            295,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            5,
+            0,
+            2,
+            0,
+            0,
+            242,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            300
+          ]
+        ]
+      },
+      "BigEarthNet": {
+        "count": 1219,
+        "accuracy": 0.6103363412633306,
+        "per_class": {
+          "AnnualCrop": {
+            "support": 200,
+            "recall": 0.64
+          },
+          "Forest": {
+            "support": 200,
+            "recall": 0.48
+          },
+          "HerbaceousVegetation": {
+            "support": 3,
+            "recall": 0.0
+          },
+          "Industrial": {
+            "support": 12,
+            "recall": 0.5833333333333334
+          },
+          "Pasture": {
+            "support": 200,
+            "recall": 0.825
+          },
+          "PermanentCrop": {
+            "support": 195,
+            "recall": 0.717948717948718
+          },
+          "Residential": {
+            "support": 200,
+            "recall": 0.68
+          },
+          "River": {
+            "support": 9,
+            "recall": 0.0
+          },
+          "SeaLake": {
+            "support": 200,
+            "recall": 0.36
+          }
+        }
+      }
+    }
+  },
+  "test": {
+    "count": 3590,
+    "loss": 1.0390199964092968,
+    "accuracy": 0.8445682451253482,
+    "macro_precision": 0.8705959813861339,
+    "macro_recall": 0.8711041908916117,
+    "macro_f1": 0.8641134260675273,
+    "per_class": {
+      "AnnualCrop": {
+        "precision": 0.9245283018867925,
+        "recall": 0.784,
+        "f1-score": 0.8484848484848485,
+        "support": 500.0
+      },
+      "Forest": {
+        "precision": 0.6593959731543624,
+        "recall": 0.786,
+        "f1-score": 0.7171532846715328,
+        "support": 500.0
+      },
+      "HerbaceousVegetation": {
+        "precision": 0.680089485458613,
+        "recall": 0.9650793650793651,
+        "f1-score": 0.7979002624671916,
+        "support": 315.0
+      },
+      "Highway": {
+        "precision": 0.9601593625498008,
+        "recall": 0.964,
+        "f1-score": 0.9620758483033932,
+        "support": 250.0
+      },
+      "Industrial": {
+        "precision": 0.9442379182156134,
+        "recall": 0.9883268482490273,
+        "f1-score": 0.9657794676806084,
+        "support": 257.0
+      },
+      "Pasture": {
+        "precision": 0.8036175710594315,
+        "recall": 0.8638888888888889,
+        "f1-score": 0.8326639892904953,
+        "support": 360.0
+      },
+      "PermanentCrop": {
+        "precision": 0.8884758364312267,
+        "recall": 0.9192307692307692,
+        "f1-score": 0.9035916824196597,
+        "support": 260.0
+      },
+      "Residential": {
+        "precision": 0.9942857142857143,
+        "recall": 0.9230769230769231,
+        "f1-score": 0.9573590096286108,
+        "support": 377.0
+      },
+      "River": {
+        "precision": 0.9573643410852714,
+        "recall": 0.9114391143911439,
+        "f1-score": 0.9338374291115312,
+        "support": 271.0
+      },
+      "SeaLake": {
+        "precision": 0.8938053097345132,
+        "recall": 0.606,
+        "f1-score": 0.7222884386174017,
+        "support": 500.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        392,
+        1,
+        31,
+        1,
+        0,
+        41,
+        19,
+        0,
+        4,
+        11
+      ],
+      [
+        2,
+        393,
+        79,
+        4,
+        1,
+        17,
+        2,
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        304,
+        0,
+        0,
+        7,
+        4,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1,
+        241,
+        3,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        254,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        22,
+        3,
+        14,
+        2,
+        0,
+        311,
+        1,
+        0,
+        3,
+        4
+      ],
+      [
+        7,
+        1,
+        4,
+        0,
+        2,
+        5,
+        239,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        11,
+        2,
+        9,
+        3,
+        3,
+        348,
+        1,
+        0
+      ],
+      [
+        0,
+        3,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        247,
+        19
+      ],
+      [
+        0,
+        195,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        303
+      ]
+    ],
+    "by_source": {
+      "EuroSAT": {
+        "count": 2700,
+        "accuracy": 0.9774074074074074,
+        "macro_precision": 0.9769108558273304,
+        "macro_recall": 0.977,
+        "macro_f1": 0.9768611278823001,
+        "per_class": {
+          "AnnualCrop": {
+            "precision": 0.972972972972973,
+            "recall": 0.96,
+            "f1-score": 0.9664429530201343,
+            "support": 300.0
+          },
+          "Forest": {
+            "precision": 0.9966216216216216,
+            "recall": 0.9833333333333333,
+            "f1-score": 0.9899328859060402,
+            "support": 300.0
+          },
+          "HerbaceousVegetation": {
+            "precision": 0.9511400651465798,
+            "recall": 0.9733333333333334,
+            "f1-score": 0.9621087314662273,
+            "support": 300.0
+          },
+          "Highway": {
+            "precision": 0.9958677685950413,
+            "recall": 0.964,
+            "f1-score": 0.9796747967479674,
+            "support": 250.0
+          },
+          "Industrial": {
+            "precision": 0.9652509652509652,
+            "recall": 1.0,
+            "f1-score": 0.9823182711198428,
+            "support": 250.0
+          },
+          "Pasture": {
+            "precision": 0.9556650246305419,
+            "recall": 0.97,
+            "f1-score": 0.9627791563275434,
+            "support": 200.0
+          },
+          "PermanentCrop": {
+            "precision": 0.9595141700404858,
+            "recall": 0.948,
+            "f1-score": 0.9537223340040242,
+            "support": 250.0
+          },
+          "Residential": {
+            "precision": 0.9932659932659933,
+            "recall": 0.9833333333333333,
+            "f1-score": 0.9882747068676717,
+            "support": 300.0
+          },
+          "River": {
+            "precision": 0.9919678714859438,
+            "recall": 0.988,
+            "f1-score": 0.9899799599198397,
+            "support": 250.0
+          },
+          "SeaLake": {
+            "precision": 0.9868421052631579,
+            "recall": 1.0,
+            "f1-score": 0.9933774834437086,
+            "support": 300.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            288,
+            1,
+            0,
+            0,
+            0,
+            3,
+            5,
+            0,
+            0,
+            3
+          ],
+          [
+            0,
+            295,
+            4,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            292,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            241,
+            3,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            250,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            4,
+            0,
+            0,
+            194,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            0,
+            4,
+            0,
+            2,
+            0,
+            237,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            4,
+            0,
+            0,
+            295,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            247,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            300
+          ]
+        ]
+      },
+      "BigEarthNet": {
+        "count": 890,
+        "accuracy": 0.44157303370786516,
+        "per_class": {
+          "AnnualCrop": {
+            "support": 200,
+            "recall": 0.52
+          },
+          "Forest": {
+            "support": 200,
+            "recall": 0.49
+          },
+          "HerbaceousVegetation": {
+            "support": 15,
+            "recall": 0.8
+          },
+          "Industrial": {
+            "support": 7,
+            "recall": 0.5714285714285714
+          },
+          "Pasture": {
+            "support": 160,
+            "recall": 0.73125
+          },
+          "PermanentCrop": {
+            "support": 10,
+            "recall": 0.2
+          },
+          "Residential": {
+            "support": 77,
+            "recall": 0.6883116883116883
+          },
+          "River": {
+            "support": 21,
+            "recall": 0.0
+          },
+          "SeaLake": {
+            "support": 200,
+            "recall": 0.015
+          }
+        }
+      }
+    }
+  },
+  "legacy_test": {
+    "count": 100,
+    "loss": 1.02892333984375,
+    "accuracy": 0.75,
+    "macro_precision": 0.7945421245421246,
+    "macro_recall": 0.7499999999999999,
+    "macro_f1": 0.7377502998564379,
+    "per_class": {
+      "AnnualCrop": {
+        "precision": 0.8333333333333334,
+        "recall": 1.0,
+        "f1-score": 0.9090909090909091,
+        "support": 10.0
+      },
+      "Forest": {
+        "precision": 0.6428571428571429,
+        "recall": 0.9,
+        "f1-score": 0.75,
+        "support": 10.0
+      },
+      "HerbaceousVegetation": {
+        "precision": 0.5333333333333333,
+        "recall": 0.8,
+        "f1-score": 0.64,
+        "support": 10.0
+      },
+      "Highway": {
+        "precision": 1.0,
+        "recall": 0.4,
+        "f1-score": 0.5714285714285714,
+        "support": 10.0
+      },
+      "Industrial": {
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "f1-score": 0.8,
+        "support": 10.0
+      },
+      "Pasture": {
+        "precision": 0.7692307692307693,
+        "recall": 1.0,
+        "f1-score": 0.8695652173913043,
+        "support": 10.0
+      },
+      "PermanentCrop": {
+        "precision": 1.0,
+        "recall": 0.7,
+        "f1-score": 0.8235294117647058,
+        "support": 10.0
+      },
+      "Residential": {
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1-score": 0.8888888888888888,
+        "support": 10.0
+      },
+      "River": {
+        "precision": 1.0,
+        "recall": 0.6,
+        "f1-score": 0.75,
+        "support": 10.0
+      },
+      "SeaLake": {
+        "precision": 0.5,
+        "recall": 0.3,
+        "f1-score": 0.375,
+        "support": 10.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        10,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        9,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        8,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        4,
+        4,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        10,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        10,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        2,
+        7,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        8,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        6,
+        2
+      ],
+      [
+        1,
+        4,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3
+      ]
+    ],
+    "identity": {
+      "manifest_sha256": "f338df76c62aa22f9cd16a77ea47c7ef1032c45fecca1c859f7bfa0cd50928e6",
+      "images_sha256": "ab5bcaa8ef4a2a3f62f06b78553f1e63923f38a34be123a57c7d177d579e4ad3"
+    }
+  }
+}

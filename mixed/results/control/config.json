@@ -1,0 +1,55 @@
+{
+  "model": "resnet18",
+  "pretrained_weights": "ResNet18_Weights.IMAGENET1K_V1",
+  "device": "mps",
+  "device_name": null,
+  "platform": "macOS-26.5.1-arm64-arm-64bit",
+  "python": "3.12.16",
+  "torch": "2.15.0",
+  "torchvision": "0.29.2",
+  "epochs": 20,
+  "batch_size": 64,
+  "num_workers": 4,
+  "seed": 42,
+  "learning_rate": 0.0001,
+  "weight_decay": 0.0001,
+  "optimizer": "AdamW",
+  "loss": "CrossEntropyLoss",
+  "dtype": "float32",
+  "trainable_parameters": 11181642,
+  "class_to_idx": {
+    "AnnualCrop": 0,
+    "Forest": 1,
+    "HerbaceousVegetation": 2,
+    "Highway": 3,
+    "Industrial": 4,
+    "Pasture": 5,
+    "PermanentCrop": 6,
+    "Residential": 7,
+    "River": 8,
+    "SeaLake": 9
+  },
+  "normalization": {
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "split_sha256": {
+    "train": "e840c49961f1bfe4810182f0ce697d91ad22801d1f5039d62b29d55729186d93",
+    "val": "120a4addab2acc99217214071c27097f27681ad1ae12786bf7699c5ccdbf80da"
+  },
+  "train_count": 21600,
+  "val_count": 3919,
+  "smoke_test": false,
+  "completed_epochs": 20,
+  "best_epoch": 17,
+  "training_seconds": 176.09902625001268,
+  "mean_epoch_seconds": 8.77454408550111
+}

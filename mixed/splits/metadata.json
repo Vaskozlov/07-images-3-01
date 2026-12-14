@@ -1,0 +1,232 @@
+{
+  "seed": 42,
+  "bigearthnet_revision": "edb997737d3888abe5257c71d8e4fabc3c8ec34d",
+  "bigearthnet_shards": {
+    "test-00002-of-00004": {
+      "url": "https://huggingface.co/datasets/timm/bigearthnet-v2-rgb/resolve/edb997737d3888abe5257c71d8e4fabc3c8ec34d/data/test-00002-of-00004.parquet",
+      "sha256": "bd358d4a2e9c3e78e6ceb14969b9d0fefb8774135113b09ebcb2b77d96579cb3",
+      "rows": 29956
+    },
+    "validation-00000-of-00004": {
+      "url": "https://huggingface.co/datasets/timm/bigearthnet-v2-rgb/resolve/edb997737d3888abe5257c71d8e4fabc3c8ec34d/data/validation-00000-of-00004.parquet",
+      "sha256": "4fa218aa87d2770ed0d90bdbdf0a3d9faf477e0debfcdd20549d24b3184a75e5",
+      "rows": 30588
+    },
+    "train-00000-of-00008": {
+      "url": "https://huggingface.co/datasets/timm/bigearthnet-v2-rgb/resolve/edb997737d3888abe5257c71d8e4fabc3c8ec34d/data/train-00000-of-00008.parquet",
+      "sha256": "f1541d3f2cccb08043fceeffc7217c69d23a4a81fb90c548d8773b54bb5e8802",
+      "rows": 29736
+    },
+    "train-00004-of-00008": {
+      "url": "https://huggingface.co/datasets/timm/bigearthnet-v2-rgb/resolve/edb997737d3888abe5257c71d8e4fabc3c8ec34d/data/train-00004-of-00008.parquet",
+      "sha256": "696400981ed4a9ca458a44acf66b3ae3644773223111182efb0976ff1a0ae499",
+      "rows": 29732
+    }
+  },
+  "class_caps": {
+    "train": 1200,
+    "validation": 200,
+    "test": 200
+  },
+  "crop_labels_sha256": "6c7dd27b1e7e8281d0759a5953bf949c4a5aa203d9cd4dca23c1d6592203534e",
+  "crop_box": [
+    28,
+    28,
+    92,
+    92
+  ],
+  "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "bright_filter": "exclude >10% of crop pixels with all RGB channels >215",
+  "buffer_km": 2.0,
+  "selection_order": [
+    "test",
+    "validation",
+    "train"
+  ],
+  "legacy_manifest_sha256": "f338df76c62aa22f9cd16a77ea47c7ef1032c45fecca1c859f7bfa0cd50928e6",
+  "original_eurosat_sha256": {
+    "train": "1e9e3e29c5412d816841078e0a7204c6542e01c0358c195c195ee2bf0efeadb6",
+    "val": "637add3ace014e05267be9a75a1b9ce2ed835a36acac3b798edce8d1aa875ce9"
+  },
+  "bigearthnet_audit": {
+    "test": {
+      "scanned": 29956,
+      "no_label": 13806,
+      "excluded_month": 5345,
+      "geographic_buffer": 17,
+      "class_cap": 9898,
+      "accepted": 890
+    },
+    "validation": {
+      "scanned": 30588,
+      "no_label": 16049,
+      "excluded_month": 2764,
+      "repeated_location_or_id": 114,
+      "class_cap": 10433,
+      "geographic_buffer": 9,
+      "accepted": 1219
+    },
+    "train": {
+      "scanned": 59468,
+      "no_label": 28587,
+      "geographic_buffer": 63,
+      "repeated_location_or_id": 20,
+      "bright_pixels": 5,
+      "class_cap": 25261,
+      "accepted": 5532
+    }
+  },
+  "counts": {
+    "control": {
+      "train": {
+        "EuroSAT": {
+          "AnnualCrop": 2400,
+          "Forest": 2400,
+          "HerbaceousVegetation": 2400,
+          "Highway": 2000,
+          "Industrial": 2000,
+          "Pasture": 1600,
+          "PermanentCrop": 2000,
+          "Residential": 2400,
+          "River": 2000,
+          "SeaLake": 2400
+        }
+      },
+      "val": {
+        "EuroSAT": {
+          "AnnualCrop": 300,
+          "Forest": 300,
+          "HerbaceousVegetation": 300,
+          "Highway": 250,
+          "Industrial": 250,
+          "Pasture": 200,
+          "PermanentCrop": 250,
+          "Residential": 300,
+          "River": 250,
+          "SeaLake": 300
+        },
+        "BigEarthNet": {
+          "Forest": 200,
+          "SeaLake": 200,
+          "AnnualCrop": 200,
+          "Pasture": 200,
+          "Residential": 200,
+          "PermanentCrop": 195,
+          "Industrial": 12,
+          "River": 9,
+          "HerbaceousVegetation": 3
+        }
+      },
+      "test": {
+        "EuroSAT": {
+          "AnnualCrop": 300,
+          "Forest": 300,
+          "HerbaceousVegetation": 300,
+          "Highway": 250,
+          "Industrial": 250,
+          "Pasture": 200,
+          "PermanentCrop": 250,
+          "Residential": 300,
+          "River": 250,
+          "SeaLake": 300
+        },
+        "BigEarthNet": {
+          "Forest": 200,
+          "SeaLake": 200,
+          "AnnualCrop": 200,
+          "Residential": 77,
+          "Pasture": 160,
+          "HerbaceousVegetation": 15,
+          "PermanentCrop": 10,
+          "River": 21,
+          "Industrial": 7
+        }
+      }
+    },
+    "mixed": {
+      "train": {
+        "EuroSAT": {
+          "AnnualCrop": 2400,
+          "Forest": 2400,
+          "HerbaceousVegetation": 2400,
+          "Highway": 2000,
+          "Industrial": 2000,
+          "Pasture": 1600,
+          "PermanentCrop": 2000,
+          "Residential": 2400,
+          "River": 2000,
+          "SeaLake": 2400
+        },
+        "BigEarthNet": {
+          "AnnualCrop": 1200,
+          "Forest": 1200,
+          "PermanentCrop": 219,
+          "SeaLake": 1200,
+          "Pasture": 1200,
+          "HerbaceousVegetation": 152,
+          "Residential": 305,
+          "River": 26,
+          "Industrial": 30
+        }
+      },
+      "val": {
+        "EuroSAT": {
+          "AnnualCrop": 300,
+          "Forest": 300,
+          "HerbaceousVegetation": 300,
+          "Highway": 250,
+          "Industrial": 250,
+          "Pasture": 200,
+          "PermanentCrop": 250,
+          "Residential": 300,
+          "River": 250,
+          "SeaLake": 300
+        },
+        "BigEarthNet": {
+          "Forest": 200,
+          "SeaLake": 200,
+          "AnnualCrop": 200,
+          "Pasture": 200,
+          "Residential": 200,
+          "PermanentCrop": 195,
+          "Industrial": 12,
+          "River": 9,
+          "HerbaceousVegetation": 3
+        }
+      },
+      "test": {
+        "EuroSAT": {
+          "AnnualCrop": 300,
+          "Forest": 300,
+          "HerbaceousVegetation": 300,
+          "Highway": 250,
+          "Industrial": 250,
+          "Pasture": 200,
+          "PermanentCrop": 250,
+          "Residential": 300,
+          "River": 250,
+          "SeaLake": 300
+        },
+        "BigEarthNet": {
+          "Forest": 200,
+          "SeaLake": 200,
+          "AnnualCrop": 200,
+          "Residential": 77,
+          "Pasture": 160,
+          "HerbaceousVegetation": 15,
+          "PermanentCrop": 10,
+          "River": 21,
+          "Industrial": 7
+        }
+      }
+    }
+  }
+}

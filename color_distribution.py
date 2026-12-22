@@ -104,7 +104,7 @@ def save_figure(samples):
             axis.grid(color="#DDE4EB", linewidth=0.8)
             axis.set_axisbelow(True)
     figure.supylabel("Доля снимков со средним ≤ x, %", x=0.025, fontsize=11)
-    figure.supxlabel("Среднее значение канала по пикселям снимка (x)", y=0.071, fontsize=11)
+    figure.supxlabel("Средняя интенсивность цветового канала на снимке (0–255)", y=0.071, fontsize=11)
     figure.text(
         0.105,
         0.026,

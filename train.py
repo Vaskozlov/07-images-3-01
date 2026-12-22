@@ -35,10 +35,11 @@ HISTORY_FIELDS = ["epoch", "train_loss", "train_accuracy", "val_loss", "val_accu
 class ImageDataset(Dataset):
     """Читает снимки и метки по списку из CSV."""
 
-    def __init__(self, root, rows, class_to_idx, training=False):
+    def __init__(self, root, rows, class_to_idx, training=False, *, grayscale=False):
         self.root = root
         self.rows = rows
         self.class_to_idx = class_to_idx
+        self.grayscale = grayscale
         # Отражения показывают один и тот же участок в разных ориентациях.
         # На валидации и тесте используем снимки без случайных преобразований.
         augment = [transforms.RandomHorizontalFlip(), transforms.RandomVerticalFlip()]
@@ -53,6 +54,9 @@ class ImageDataset(Dataset):
     def __getitem__(self, index):
         row = self.rows[index]
         with Image.open(self.root / row["file"]) as image:
+            if self.grayscale:
+                # Три одинаковых канала сохраняют вход и начальные веса обеих сетей.
+                image = image.convert("L")
             tensor = self.transform(image.convert("RGB"))
         return tensor, self.class_to_idx[row["label"]]
 
@@ -141,6 +145,7 @@ def save_checkpoint(path, model, config, metrics):
         "model_state_dict": model.state_dict(),
         "class_to_idx": config["class_to_idx"],
         "normalization": config["normalization"],
+        "grayscale": config["grayscale"],
         "split_sha256": config["split_sha256"],
         "smoke_test": config["smoke_test"],
         "epoch": metrics["epoch"],
@@ -186,10 +191,11 @@ def create_loaders(args, data_root, rows, class_to_idx, device):
         }
 
     loaders = {}
+    grayscale = getattr(args, "grayscale", False)
     for name, split_rows in rows.items():
         training = name == "train"
         loaders[name] = DataLoader(
-            ImageDataset(data_root, split_rows, class_to_idx, training),
+            ImageDataset(data_root, split_rows, class_to_idx, training, grayscale=grayscale),
             batch_size=args.batch_size,
             shuffle=training,
             num_workers=args.num_workers,
@@ -228,6 +234,7 @@ def create_run_config(args, model, device, loaders, split_root):
         "trainable_parameters": parameters,
         "class_to_idx": loaders["train"].dataset.class_to_idx,
         "normalization": NORMALIZATION,
+        "grayscale": loaders["train"].dataset.grayscale,
         "split_sha256": split_fingerprints(split_root),
         "train_count": len(loaders["train"].dataset),
         "val_count": len(loaders["val"].dataset),
@@ -332,7 +339,13 @@ def training_parser():
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--smoke-test", action="store_true")
+    parser.add_argument("--grayscale", action="store_true", help="train on grayscale images")
     return parser
+
+
+def model_output_dir(model, smoke_test, grayscale):
+    root = Path("smoke_results" if smoke_test else "results")
+    return root / (f"{model}_gray" if grayscale else model)
 
 
 def apply_training_defaults(args, parser):
@@ -348,20 +361,25 @@ def apply_training_defaults(args, parser):
     # Результаты короткой проверки хранятся отдельно от полного опыта.
     if args.smoke_test:
         if args.output_dir is not None:
-            parser.error("--smoke-test always writes to smoke_results/<model>.")
+            parser.error("--smoke-test always writes to smoke_results/.")
         args.epochs = 1
         args.batch_size = min(args.batch_size or 16, 16)
         args.num_workers = 0 if args.num_workers is None else args.num_workers
-        args.output_dir = Path("smoke_results") / args.model
+        args.output_dir = model_output_dir(args.model, args.smoke_test, args.grayscale)
         return
 
     defaults = MODEL_DEFAULTS[args.model]
     args.epochs = args.epochs or defaults["epochs"]
     args.batch_size = args.batch_size or defaults["batch_size"]
     args.num_workers = 4 if args.num_workers is None else args.num_workers
-    args.output_dir = args.output_dir or Path("results") / args.model
+    args.output_dir = args.output_dir or model_output_dir(args.model, False, args.grayscale)
     if args.output_dir.resolve().is_relative_to(Path("smoke_results").resolve()):
         parser.error("smoke_results is reserved for --smoke-test.")
+    if any(
+        args.output_dir.resolve() == model_output_dir(model, False, not args.grayscale).resolve()
+        for model in MODEL_NAMES
+    ):
+        parser.error("--output-dir is reserved for runs with a different color mode.")
 
 
 def main():

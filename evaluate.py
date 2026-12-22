@@ -27,6 +27,7 @@ from train import (
     SPLIT_ROOT,
     ImageDataset,
     checkpoint_rank,
+    model_output_dir,
     read_split,
     resolve_device,
     split_fingerprints,
@@ -38,10 +39,10 @@ PREDICTION_FIELDS = ["file", "true_label", "predicted_label", "confidence"]
 
 
 @torch.inference_mode()
-def predict(model, device, args, data_root, rows, class_to_idx):
+def predict(model, device, args, data_root, rows, class_to_idx, *, grayscale=False):
     """Возвращает предсказание для каждого файла и среднюю ошибку."""
     labels = sorted(class_to_idx, key=class_to_idx.get)
-    dataset = ImageDataset(data_root, rows, class_to_idx, training=False)
+    dataset = ImageDataset(data_root, rows, class_to_idx, grayscale=grayscale)
     loader = DataLoader(
         dataset,
         batch_size=args.batch_size,
@@ -159,7 +160,7 @@ def diverse_examples(predictions, correct, limit=6):
     return (varied + [row for row in matching if row["file"] not in seen_files])[:limit]
 
 
-def save_example_plot(path, predictions, test_root):
+def save_example_plot(path, predictions, test_root, *, grayscale=False):
     figure, axes = plt.subplots(2, 6, figsize=(16, 5.7), layout="constrained")
     for index, (correct, heading) in enumerate(((True, "Correct"), (False, "Incorrect"))):
         examples = diverse_examples(predictions, correct)
@@ -169,6 +170,8 @@ def save_example_plot(path, predictions, test_root):
             axes[index, 0].set_title(f"{heading}\nNo examples")
         for axis, row in zip(axes[index], examples):
             with Image.open(test_root / row["file"]) as image:
+                if grayscale:
+                    image = image.convert("L").convert("RGB")
                 axis.imshow(image, interpolation="nearest")
             axis.set_title(
                 f"{heading} · {Path(row['file']).name}\n"
@@ -244,14 +247,16 @@ def evaluation_splits(args, class_to_idx):
     return splits
 
 
-def evaluate_splits(model, device, args, splits, output, class_to_idx):
+def evaluate_splits(model, device, args, splits, output, class_to_idx, *, grayscale=False):
     labels = sorted(class_to_idx, key=class_to_idx.get)
     figures = output / "figures"
     metrics = {}
     for split, data_root, rows, title, identity in splits:
         if not rows:
             continue
-        predictions, loss = predict(model, device, args, data_root, rows, class_to_idx)
+        predictions, loss = predict(
+            model, device, args, data_root, rows, class_to_idx, grayscale=grayscale
+        )
         summary = summarize(predictions, loss, labels)
         metrics[split] = summary
         save_predictions(output / f"{split}_predictions.csv", predictions)
@@ -260,7 +265,9 @@ def evaluate_splits(model, device, args, splits, output, class_to_idx):
         )
         if split == "test":
             summary["identity"] = identity
-            save_example_plot(figures / "test_examples.png", predictions, data_root)
+            save_example_plot(
+                figures / "test_examples.png", predictions, data_root, grayscale=grayscale
+            )
         print(
             f"{title} ({summary['count']} images), "
             f"accuracy={summary['accuracy']:.4f}, macro F1={summary['macro_f1']:.4f}"
@@ -270,13 +277,19 @@ def evaluate_splits(model, device, args, splits, output, class_to_idx):
 
 def evaluate(args):
     device = resolve_device(args.device)
-    output = args.output_dir or Path("smoke_results" if args.smoke_test else "results") / args.model
+    output = args.output_dir or model_output_dir(args.model, args.smoke_test, args.grayscale)
     checkpoint_file = output / "best.pt"
     if not checkpoint_file.is_file():
         raise ValueError(f"{checkpoint_file} is missing. Train the requested model first.")
     checkpoint = torch.load(checkpoint_file, map_location="cpu", weights_only=True)
     if checkpoint["model"] != args.model or checkpoint["smoke_test"] != args.smoke_test:
         raise ValueError("The checkpoint is for a different model or run type")
+    grayscale = checkpoint.get("grayscale", False)
+    if args.grayscale and not grayscale:
+        raise ValueError("The checkpoint was trained on RGB images, not grayscale")
+    other_color_dir = model_output_dir(args.model, args.smoke_test, not grayscale)
+    if output.resolve() == other_color_dir.resolve():
+        raise ValueError(f"The checkpoint color mode does not match {output}")
 
     class_to_idx = json.loads((SPLIT_ROOT / "class_to_idx.json").read_text(encoding="utf-8"))
     verify_checkpoint_data(checkpoint, class_to_idx, SPLIT_ROOT)
@@ -289,6 +302,7 @@ def evaluate(args):
         "model": args.model,
         "best_epoch": checkpoint["epoch"],
         "smoke_test": args.smoke_test,
+        "grayscale": grayscale,
         "device": str(device),
         "classes": sorted(class_to_idx, key=class_to_idx.get),
         "checkpoint_sha256": file_digest(checkpoint_file),
@@ -297,7 +311,9 @@ def evaluate(args):
     figures = output / "figures"
     figures.mkdir(exist_ok=True)
     save_history_plot(figures / "learning_curves.png", history, checkpoint["epoch"])
-    metrics.update(evaluate_splits(model, device, args, splits, output, class_to_idx))
+    metrics.update(
+        evaluate_splits(model, device, args, splits, output, class_to_idx, grayscale=grayscale)
+    )
 
     # Отдельный отчёт валидации сохраняет прежний отчёт по внешнему тесту.
     report_path = output / ("val_metrics.json" if args.val_only else "metrics.json")
@@ -313,6 +329,7 @@ def main():
     parser.add_argument("--device", choices=("auto", "mps", "cuda", "cpu"), default="auto")
     parser.add_argument("--batch-size", type=int, default=128)
     parser.add_argument("--num-workers", type=int, default=0)
+    parser.add_argument("--grayscale", action="store_true", help="use the grayscale run directory")
     parser.add_argument(
         "--output-dir", type=Path, help="directory containing a custom training run"
     )
@@ -323,7 +340,7 @@ def main():
     if args.batch_size < 1 or args.num_workers < 0:
         parser.error("Use a positive batch size and a nonnegative number of workers")
     if args.smoke_test and args.output_dir is not None:
-        parser.error("--smoke-test uses smoke_results/<model>")
+        parser.error("--smoke-test uses smoke_results/")
     try:
         evaluate(args)
     except (ValueError, OSError, RuntimeError) as error:

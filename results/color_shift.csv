@@ -1,0 +1,5 @@
+model,epoch,delta_r,delta_g,delta_b,count,correct,predicted_forest,accuracy
+simple_cnn,27,0,0,0,600,587,1,0.978333
+simple_cnn,27,8,-5,-18,600,474,66,0.790000
+resnet18,17,0,0,0,600,600,0,1.000000
+resnet18,17,8,-5,-18,600,600,0,1.000000
